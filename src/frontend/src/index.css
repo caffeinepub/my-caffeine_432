@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Dark Navy Theme */
+    --background: 0.14 0.045 249;
+    --foreground: 0.94 0.01 249;
+    --card: 0.19 0.05 249;
+    --card-foreground: 0.94 0.01 249;
+    --popover: 0.24 0.055 249;
+    --popover-foreground: 0.94 0.01 249;
+    --primary: 0.72 0.18 168;
+    --primary-foreground: 0.1 0.04 168;
+    --secondary: 0.24 0.055 249;
+    --secondary-foreground: 0.94 0.01 249;
+    --muted: 0.24 0.055 249;
+    --muted-foreground: 0.56 0.03 249;
+    --accent: 0.28 0.06 249;
+    --accent-foreground: 0.94 0.01 249;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.96 0 0;
+    --border: 0.32 0.055 249;
+    --input: 0.26 0.055 249;
+    --ring: 0.72 0.18 168;
+    --income: 0.72 0.18 168;
+    --expense: 0.62 0.22 25;
+    --savings: 0.82 0.17 85;
+    --chart-1: 0.72 0.18 168;
+    --chart-2: 0.62 0.22 25;
+    --chart-3: 0.82 0.17 85;
+    --chart-4: 0.68 0.18 280;
+    --chart-5: 0.7 0.15 200;
+    --sidebar: 0.19 0.05 249;
+    --sidebar-foreground: 0.94 0.01 249;
+    --sidebar-primary: 0.72 0.18 168;
+    --sidebar-primary-foreground: 0.1 0.04 168;
+    --sidebar-accent: 0.24 0.055 249;
+    --sidebar-accent-foreground: 0.94 0.01 249;
+    --sidebar-border: 0.32 0.055 249;
+    --sidebar-ring: 0.72 0.18 168;
+  }
+
+  .dark {
+    --background: 0.14 0.045 249;
+    --foreground: 0.94 0.01 249;
+    --card: 0.19 0.05 249;
+    --card-foreground: 0.94 0.01 249;
+    --popover: 0.24 0.055 249;
+    --popover-foreground: 0.94 0.01 249;
+    --primary: 0.72 0.18 168;
+    --primary-foreground: 0.1 0.04 168;
+    --secondary: 0.24 0.055 249;
+    --secondary-foreground: 0.94 0.01 249;
+    --muted: 0.24 0.055 249;
+    --muted-foreground: 0.56 0.03 249;
+    --accent: 0.28 0.06 249;
+    --accent-foreground: 0.94 0.01 249;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.96 0 0;
+    --border: 0.32 0.055 249;
+    --input: 0.26 0.055 249;
+    --ring: 0.72 0.18 168;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cairo", sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .income-text {
+    color: oklch(var(--income));
+  }
+  .expense-text {
+    color: oklch(var(--expense));
+  }
+  .savings-text {
+    color: oklch(var(--savings));
+  }
+  .income-bg {
+    background-color: oklch(var(--income) / 0.15);
+  }
+  .expense-bg {
+    background-color: oklch(var(--expense) / 0.15);
+  }
+  .savings-bg {
+    background-color: oklch(var(--savings) / 0.15);
+  }
+  .income-border {
+    border-color: oklch(var(--income) / 0.4);
+  }
+  .expense-border {
+    border-color: oklch(var(--expense) / 0.4);
+  }
+  .card-glow {
+    box-shadow: 0 4px 24px oklch(var(--primary) / 0.1), 0 1px 4px
+      oklch(0 0 0 / 0.3);
+  }
+  .nav-safe-bottom {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
